@@ -65,12 +65,37 @@ example as an Artifact). Republish it after each round of unstarring.
 
 Read [OUTDATED.md](OUTDATED.md) first. It is the core of this skill. For each
 topic, sort the repos into **unstar** and **keep**, give the paradigm or the
-replacement for each unstarred one, and name the close calls. Then write the
-list and apply it:
+replacement for each unstarred one, and name the close calls.
+
+Write every decision to one log file, `unstar_log.tsv`, one row per repo:
+`owner/repo <TAB> kind <TAB> reason <TAB> round`. `kind` is one of
+`paradigm`, `replaced`, `platform`, `dead`, `stale`, `demo`, `abuse`. The reason
+names the replacement or the paradigm shift in one short sentence. Rows from
+the same rule share the exact same reason text, so they group together.
+See `examples/unstar_log.example.tsv`.
+Append to this file in every round; it is the record of the whole cleanup.
+`apply.sh` reads only the first column, so the log is also the unstar list:
 
 ```bash
-scripts/apply.sh unstar unstar.txt --yes
+scripts/apply.sh unstar round3.tsv --yes && cat round3.tsv >> unstar_log.tsv
 ```
 
 Report per kind of reason, list what was kept, name the close calls, and give the
 undo command.
+
+Stale stars (step 2) go in the log too, with kind `stale` (or `dead` if archived)
+and a shared reason such as "No code pushed in over a year."
+
+### 6. Unstar Log page
+
+Keep the snapshot from step 2 (`stars.json`, taken before any unstarring). It has
+the descriptions of repos that are no longer starred. When the user asks for a
+record, or at the end of a cleanup, build the log page:
+
+```bash
+scripts/build_log.py unstar_log.tsv stars.json log/ [deleted_forks.tsv] --owner LOGIN
+```
+
+`deleted_forks.tsv` is the `to_delete.tsv` from `gh-fork-cleanup`. Publish
+`log/index.html` with `log/log.json` as a supporting file. It groups every removed
+repo under its reason, with filters per kind and a table of deleted forks.

@@ -61,5 +61,8 @@ folder, not in the user's repos.
    `gh repo list OWNER --fork --limit 1000 --json name --jq '.[].name'`
    and report what is left, grouped by why it was kept.
 
+Keep `to_delete.tsv`. The `gh-star-cleanup` skill's `build_log.py` takes it to
+list the deleted forks on the Unstar Log page.
+
 The upstream stars this adds may themselves be stale. The `gh-star-cleanup`
 skill can review them later.

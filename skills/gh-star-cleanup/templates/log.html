@@ -1,0 +1,170 @@
+<title>Unstar Log</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a ledger. Totals by reason up top, then every removed repo grouped under the reason it went, then deleted forks. */
+:root {
+  --bg: #eef1f6; --panel: #ffffff; --ink: #17213a; --muted: #5a6582; --rule: #d5dbe7; --accent: #2f5bd3; --chip: #e3e8f2;
+  --k-paradigm: #7a4bc4; --k-replaced: #2f5bd3; --k-platform: #0f8a7e; --k-dead: #6b7280; --k-stale: #9a7a2a; --k-demo: #b4572e; --k-abuse: #c02f45;
+  --f-display: "Sora", "Avenir Next", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1020; --panel: #121a30; --ink: #e6ebf7; --muted: #95a1bf; --rule: #24304d; --accent: #8fb0ff; --chip: #1a2440;
+  --k-paradigm: #b79cf0; --k-replaced: #8fb0ff; --k-platform: #5fd0c2; --k-dead: #a3aab8; --k-stale: #e0c06a; --k-demo: #f09a72; --k-abuse: #ff8094; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b1020; --panel: #121a30; --ink: #e6ebf7; --muted: #95a1bf; --rule: #24304d; --accent: #8fb0ff; --chip: #1a2440;
+  --k-paradigm: #b79cf0; --k-replaced: #8fb0ff; --k-platform: #5fd0c2; --k-dead: #a3aab8; --k-stale: #e0c06a; --k-demo: #f09a72; --k-abuse: #ff8094; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.eyebrow { font: 500 12px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(30px, 5vw, 44px)/1.05 var(--f-display); margin: 6px 0 0; }
+.lede { color: var(--muted); max-width: 64ch; margin: 8px 0 0; }
+
+.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; margin-top: 24px; }
+.kind { text-align: left; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
+  padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; border-left: 4px solid var(--c); }
+.kind[aria-pressed="true"] { outline: 2px solid var(--c); outline-offset: -1px; }
+.kind:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kind .num { font: 600 22px var(--f-display); font-variant-numeric: tabular-nums; }
+.kind .lab { font-weight: 600; }
+.kind .hint { color: var(--muted); font-size: 13px; }
+
+.tools { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); display: flex; flex-wrap: wrap; gap: 10px;
+  align-items: center; padding: 14px 0; margin-top: 18px; border-bottom: 1px solid var(--rule); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+#q { flex: 1 1 260px; min-width: 0; font: 15px var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 9px 12px; }
+#q:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.count { font: 12px var(--f-mono); color: var(--muted); }
+.clear { font: 13px var(--f-body); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+
+h2 { font: 600 22px/1.25 var(--f-display); margin: 36px 0 4px; }
+.reason { margin-top: 18px; display: grid; gap: 8px; }
+.reason-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.tag { font: 600 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--c); border: 1px solid var(--c); border-radius: 999px; padding: 1px 8px; }
+.reason-text { font-weight: 600; max-width: 75ch; }
+.reason-n { font: 12px var(--f-mono); color: var(--muted); }
+ul.repos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 6px; }
+.repo { background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; min-width: 0; display: grid; gap: 2px; }
+.repo a { color: var(--ink); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+.repo a:hover { color: var(--accent); text-decoration: underline; }
+.repo a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.owner { color: var(--muted); font-weight: 400; }
+.desc { color: var(--muted); font-size: 13px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { font: 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.table-wrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; margin-top: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font: 600 11px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+td.num { font-variant-numeric: tabular-nums; text-align: right; }
+td a { color: var(--ink); }
+.undo { margin-top: 36px; color: var(--muted); max-width: 70ch; }
+code { font: 13px var(--f-mono); background: var(--chip); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.status { color: var(--muted); font: 13px var(--f-mono); padding: 20px 0; }
+</style>
+
+<div class="wrap">
+  <div class="eyebrow" id="eyebrow">GitHub cleanup</div>
+  <h1>Unstar Log</h1>
+  <p class="lede" id="lede">Loading the log…</p>
+  <div class="kinds" id="kinds"></div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Filter by repo, reason or description" aria-label="Filter removed repos">
+    <button class="clear" id="clear" hidden>Show all reasons</button>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main id="list"></main>
+  <section id="forks"></section>
+  <p class="undo">To re-star anything, run <code>gh api -X PUT user/starred/OWNER/REPO</code>. Deleted forks can't be restored, but each upstream was starred first, so you can fork it again.</p>
+</div>
+
+<script>
+const KINDS = {
+  paradigm: ["Old paradigm", "The way people solve this changed"],
+  replaced: ["Replaced", "A newer tool does the same job"],
+  platform: ["Built in now", "The language, browser or model API does it"],
+  dead: ["Dead", "Archived, shut down, merged or deprecated"],
+  stale: ["Stale", "No code pushed in over a year"],
+  demo: ["Demo or dated", "One-off demo, frozen list or old curiosity"],
+  abuse: ["Abuse tool", "Attack scripts and jailbreak dumps"],
+};
+let log = null, only = null;
+
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+function fmt(n) { return n == null ? "" : n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + "k" : String(n); }
+function color(kind) { return `var(--k-${kind in KINDS ? kind : "demo"})`; }
+
+function renderKinds() {
+  const counts = {};
+  log.unstarred.forEach(r => counts[r.kind] = (counts[r.kind] || 0) + 1);
+  document.getElementById("kinds").innerHTML = Object.keys(KINDS).filter(k => counts[k]).map(k =>
+    `<button class="kind" style="--c:${color(k)}" data-kind="${k}" aria-pressed="${only === k}">
+      <span class="num">${counts[k]}</span><span class="lab">${KINDS[k][0]}</span><span class="hint">${KINDS[k][1]}</span></button>`).join("");
+}
+
+function repoCard(r) {
+  const [owner, name] = r.n.split("/");
+  return `<li class="repo"><a href="https://github.com/${esc(r.n)}" target="_blank" rel="noopener"><span class="owner">${esc(owner)}/</span>${esc(name)}</a>
+    ${r.d ? `<div class="desc">${esc(r.d)}</div>` : ""}
+    <div class="meta">${r.s != null ? "★ " + fmt(r.s) + " · " : ""}${esc(r.round || "")}</div></li>`;
+}
+
+function renderList() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const rows = log.unstarred.filter(r => (!only || r.kind === only) &&
+    (!q || [r.n, r.reason, r.d, r.round].join(" ").toLowerCase().includes(q)));
+  const groups = new Map();
+  rows.forEach(r => { const key = r.kind + "|" + r.reason; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(r); });
+  const order = Object.keys(KINDS);
+  const sorted = [...groups.entries()].sort((a, b) => {
+    const ka = order.indexOf(a[1][0].kind), kb = order.indexOf(b[1][0].kind);
+    return ka - kb || b[1].length - a[1].length;
+  });
+  let html = `<h2>Unstarred repos</h2>`;
+  for (const [, list] of sorted) {
+    const k = list[0].kind;
+    list.sort((a, b) => (b.s || 0) - (a.s || 0));
+    html += `<div class="reason" style="--c:${color(k)}">
+      <div class="reason-head"><span class="tag">${esc(KINDS[k]?.[0] || k)}</span><span class="reason-text">${esc(list[0].reason)}</span><span class="reason-n">${list.length}</span></div>
+      <ul class="repos">${list.map(repoCard).join("")}</ul></div>`;
+  }
+  if (!rows.length) html += `<p class="status">Nothing matches.</p>`;
+  document.getElementById("list").innerHTML = html;
+  document.getElementById("count").textContent = `${rows.length} of ${log.unstarred.length} repos`;
+  document.getElementById("clear").hidden = !only;
+}
+
+function renderForks() {
+  if (!log.forks?.length) return;
+  const label = { "behind-only": "Behind upstream, no own commits", identical: "Identical to upstream" };
+  const rows = log.forks.slice().sort((a, b) => a.status.localeCompare(b.status) || (b.behind || 0) - (a.behind || 0));
+  document.getElementById("forks").innerHTML = `<h2>Deleted forks</h2>
+    <p class="lede">${log.forks.length} forks that added nothing over their upstream. Each upstream was starred before its fork was deleted.</p>
+    <div class="table-wrap"><table><thead><tr><th>Fork</th><th>Upstream</th><th>Why</th><th>Commits behind</th></tr></thead><tbody>
+    ${rows.map(f => `<tr><td>${esc(f.n.split("/")[1])}</td><td><a href="https://github.com/${esc(f.upstream)}" target="_blank" rel="noopener">${esc(f.upstream)}</a></td>
+      <td>${esc(label[f.status] || f.status)}</td><td class="num">${f.behind ?? ""}</td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+
+document.getElementById("kinds").addEventListener("click", e => {
+  const b = e.target.closest(".kind"); if (!b) return;
+  only = only === b.dataset.kind ? null : b.dataset.kind; renderKinds(); renderList();
+});
+document.getElementById("clear").addEventListener("click", () => { only = null; renderKinds(); renderList(); });
+document.getElementById("q").addEventListener("input", renderList);
+
+fetch("log.json").then(r => r.json()).then(d => {
+  log = d;
+  document.getElementById("eyebrow").textContent = [d.owner, "GitHub cleanup", d.date].filter(Boolean).join(" · ");
+  const judged = d.unstarred.filter(r => r.kind !== "stale").length;
+  document.getElementById("lede").textContent = `${d.unstarred.length} repos unstarred${d.forks?.length ? ` and ${d.forks.length} forks deleted` : ""}. ${judged} were judged outdated, replaced or built on an old paradigm; the rest had no code pushed in over a year. Click a reason to filter.`;
+  renderKinds(); renderList(); renderForks();
+}).catch(() => { document.getElementById("lede").textContent = "Couldn't load the log. Reload the page to try again."; });
+</script>

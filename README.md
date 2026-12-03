@@ -5,6 +5,7 @@ Two Claude skills for tidying a GitHub account:
 - **`gh-star-cleanup`**: find stale stars, check which ones fit your recent
   projects, group all your stars into topics on a Star Atlas page, and unstar
   repos that are outdated, replaced by a newer tool, or built on an old paradigm.
+  Every removal is logged with its reason, and an Unstar Log page lists them all.
   The guide to judging "outdated" is in
   [`skills/gh-star-cleanup/OUTDATED.md`](skills/gh-star-cleanup/OUTDATED.md).
 - **`gh-fork-cleanup`**: compare every fork with its upstream, star the upstream,
@@ -34,6 +35,7 @@ Ask Claude things like:
 - "which of my stars haven't been updated in a year?"
 - "cluster my stars and give me a page"
 - "unstar the outdated ones in the agent memory group"
+- "make a page listing everything you removed and why"
 
 ## Scripts on their own
 
@@ -44,5 +46,6 @@ skills/gh-fork-cleanup/scripts/delete_forks.sh to_delete.tsv [--yes]
 skills/gh-star-cleanup/scripts/fetch_stars.sh stars.json
 skills/gh-star-cleanup/scripts/stale_stars.py stars.json --days 365
 skills/gh-star-cleanup/scripts/build_atlas.py stars.json groups.json atlas/
-skills/gh-star-cleanup/scripts/apply.sh unstar list.txt [--yes]
+skills/gh-star-cleanup/scripts/apply.sh unstar unstar_log.tsv [--yes]
+skills/gh-star-cleanup/scripts/build_log.py unstar_log.tsv stars.json log/ [deleted_forks.tsv]
 ```

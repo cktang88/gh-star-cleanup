@@ -1,0 +1,73 @@
+# owner/repo<TAB>kind<TAB>reason<TAB>round  (one example row per rule, from a real cleanup)
+HKUDS/LightRAG	paradigm	Classic RAG (chunk, embed, top-k). Agents now search plain files with grep and code navigation.	Agent memory & RAG
+microsoft/graphrag	paradigm	Knowledge-graph RAG. Replaced by agents reading Markdown wikis and grepping files.	Agent memory & RAG
+mem0ai/mem0	paradigm	Memory platform on a database. Replaced by Markdown memory files the agent reads and edits.	Agent memory & RAG
+mixedbread-ai/mgrep	paradigm	Semantic grep that is vector search underneath. Plain fast grep (fff, ripgrep, tgrep) plus agent reasoning won.	Agent memory & RAG
+Significant-Gravitas/AutoGPT	paradigm	Autonomous-loop or role-play multi-agent crew (2023-24). Replaced by one strong model in a small harness.	Coding agents
+langgenius/dify	paradigm	Workflow builder or orchestration framework around chains. Coding-agent harnesses replaced it.	Coding agents
+dottxt-ai/outlines	platform	Structured outputs and tool calling are built into model APIs now.	Coding agents
+cline/cline	paradigm	Coding agent as an IDE extension. Terminal and sandbox harnesses (codex, opencode, pi) replaced it.	Coding agents
+SWE-agent/SWE-agent	dead	Its own authors moved on to mini-swe-agent.	Coding agents
+virattt/ai-hedge-fund	demo	One-off demo or bot whose moment passed.	Coding agents
+pypa/pipx	replaced	Replaced by uv.	Dev tooling
+prospector-dev/prospector	replaced	Replaced by ruff.	Dev tooling
+evilmartians/lefthook	replaced	Replaced by prek.	Dev tooling
+lukeed/uvu	replaced	Replaced by vitest.	Dev tooling
+privatenumber/tsx	platform	Node runs TypeScript directly now.	Dev tooling
+airbnb/ts-migrate	paradigm	JS-to-TypeScript migration helper; most code is TypeScript now.	Dev tooling
+remix-run/remix	dead	Merged into React Router 7.	Dev tooling
+nextauthjs/next-auth	replaced	Barely maintained; Better Auth is the common choice now.	Dev tooling
+hashicorp/terraform-cdk	dead	HashiCorp stopped CDK for Terraform; alchemy is the newer style.	Dev tooling
+PlasmoHQ/plasmo	replaced	Replaced by wxt.	Dev tooling
+stevenvachon/broken-link-checker	replaced	Replaced by lychee.	Dev tooling
+instantpage/instant.page	platform	Browsers prefetch natively with speculation rules.	Dev tooling
+docsifyjs/docsify	replaced	Replaced by Docusaurus.	Dev tooling
+graffle-js/graffle	replaced	GraphQL helper no longer in use.	Dev tooling
+StructuredLabs/preswald	demo	Niche, little recent activity.	Dev tooling
+tailwindlabs/headlessui	replaced	Replaced by Base UI.	All other topics
+bvaughn/react-window	replaced	Replaced by TanStack Virtual / react-virtuoso.	All other topics
+react-grid-layout/react-draggable	replaced	Replaced by pragmatic-drag-and-drop.	All other topics
+JohannesKlauss/react-hotkeys-hook	replaced	Replaced by TanStack Hotkeys.	All other topics
+jsx-eslint/eslint-plugin-jsx-a11y	replaced	Replaced by oxlint's built-in a11y rules.	All other topics
+LikaloLLC/tourguide.js	replaced	Replaced by driver.js.	All other topics
+apexcharts/apexcharts.js	replaced	ECharts and uPlot cover charts.	All other topics
+uber/baseweb	paradigm	Company-bound component kit or one-off icon set; unstyled primitives won.	All other topics
+streamich/react-use	paradigm	Grab-bag hooks or form/page-builder helpers from the 2020 era.	All other topics
+arwes/arwes	demo	Neon sci-fi UI kit (not your style).	All other topics
+tldraw/make-real	demo	2024 demo whose moment passed.	All other topics
+SuperClaude-Org/SuperClaude_Framework	platform	Prompt framework or command pack; Claude Code loads skills and plugins natively now.	All other topics
+coleam00/context-engineering-intro	paradigm	2025 context-engineering template. Skills and short instruction files replaced it.	All other topics
+zilliztech/claude-context	paradigm	Vector code-search MCP (RAG). Agents grep and navigate code directly.	All other topics
+winfunc/opcode	replaced	GUI wrapper from 2025; the desktop app does this.	All other topics
+uriafranko/pi-rollback	demo	Stale small extension.	All other topics
+coder/agentapi	replaced	Older HTTP wrapper around agents; ACP clients replaced it.	All other topics
+judge0/judge0	demo	2020 online code judge; agent sandboxes cover this now.	All other topics
+openai/evals	replaced	Superseded by newer eval stacks (Harbor, verifiers, frontier-evals).	All other topics
+antiwork/shortest	paradigm	2024 natural-language QA tests; agent-driven e2e harnesses replaced it.	All other topics
+argilla-io/distilabel	paradigm	2024 synthetic-data pipeline framework.	All other topics
+Unstructured-IO/unstructured	paradigm	Chunking for RAG ingestion. Agents read whole documents now.	All other topics
+alirezamika/autoscraper	replaced	Replaced by crawl4ai, Firecrawl and browser agents.	All other topics
+AgentDeskAI/browser-tools-mcp	replaced	Replaced by playwright-mcp.	All other topics
+QuantGeekDev/mcp-framework	replaced	Replaced by fastmcp and the official SDKs.	All other topics
+transitive-bullshit/agentic	demo	Early-MCP project, stale.	All other topics
+appcypher/awesome-mcp-servers	replaced	Duplicate awesome-list; kept punkpeye's.	All other topics
+CorentinJ/Real-Time-Voice-Cloning	demo	Old ML demo (2019).	All other topics
+BlinkDL/RWKV-LM	paradigm	Older model architecture you no longer follow.	All other topics
+Nutlope/logocreator	demo	2025 demo app.	All other topics
+ToolJet/ToolJet	paradigm	2021 low-code internal-tool builder; coding agents now write these tools.	All other topics
+fabianlindfors/reshape	replaced	Replaced by pgroll.	All other topics
+harelba/q	replaced	DuckDB does SQL on CSV files now.	All other topics
+nextapps-de/flexsearch	demo	Niche or stale database tool.	All other topics
+Coding-Solo/godot-mcp	replaced	One of five Godot MCPs; kept the three most active.	All other topics
+majidmanzarpour/vibe-coding-starter-pack-3d-multiplayer	demo	Stale starter kit or asset MCP.	All other topics
+halftheopposite/TOSIOS	demo	Old small game.	All other topics
+bobeff/open-source-games	demo	Stale list.	All other topics
+omnivore-app/omnivore	dead	The app shut down.	All other topics
+marktext/marktext	demo	Old app you no longer use.	All other topics
+yasyf/summ	paradigm	2023 GPT summarizer; any model does this now.	All other topics
+dair-ai/Prompt-Engineering-Guide	demo	Guide or list about AI frozen in 2023-24.	All other topics
+n0shake/Public-APIs	demo	Stale or duplicate list.	All other topics
+elder-plinius/L1B3RT4S	abuse	Abuse tool or jailbreak dump.	All other topics
+wesbos/dad-jokes	demo	Old curiosity.	All other topics
+nliautaud/imdbify	stale	No code pushed in over a year.	last push 2017-02-22
+latitudegames/AIDungeon	dead	Archived by its owner, and no code pushed in over a year.	last push 2020-07-25
