@@ -1,0 +1,200 @@
+<title>Star Atlas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a star chart up top (each topic is a constellation), then a searchable catalog, one section per topic. */
+:root {
+  --bg: #eef1f6;
+  --panel: #ffffff;
+  --ink: #17213a;
+  --muted: #5a6582;
+  --rule: #d5dbe7;
+  --accent: #2f5bd3;
+  --star: #1f3f9e;
+  --sky: #dfe5f0;
+  --sky-line: #b9c3d8;
+  --chip: #e3e8f2;
+  --f-display: "Sora", "Avenir Next", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0b1020; --panel: #121a30; --ink: #e6ebf7; --muted: #95a1bf; --rule: #24304d;
+  --accent: #8fb0ff; --star: #f3f0d8; --sky: #0e1528; --sky-line: #2b3a5e; --chip: #1a2440; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0b1020; --panel: #121a30; --ink: #e6ebf7; --muted: #95a1bf; --rule: #24304d;
+  --accent: #8fb0ff; --star: #f3f0d8; --sky: #0e1528; --sky-line: #2b3a5e; --chip: #1a2440; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: grid; gap: 6px; margin-bottom: 20px; }
+.eyebrow { font: 500 12px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 700 clamp(30px, 5vw, 46px)/1.05 var(--f-display); margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 62ch; margin: 4px 0 0; }
+
+.sky { background: var(--sky); border: 1px solid var(--sky-line); border-radius: 14px; overflow: hidden; }
+.sky svg { display: block; width: 100%; height: auto; }
+.sky text { font-family: var(--f-display); fill: var(--ink); }
+.sky .cl { cursor: pointer; }
+.sky .cl:hover .lbl, .sky .cl:focus .lbl { fill: var(--accent); }
+.sky .cl:focus { outline: none; }
+.sky .cl:focus-visible .halo { stroke: var(--accent); stroke-width: 2; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 14px; border-top: 1px solid var(--sky-line);
+  font: 12px var(--f-mono); color: var(--muted); }
+
+.tools { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 0; margin-top: 18px; border-bottom: 1px solid var(--rule); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+#q { flex: 1 1 260px; min-width: 0; font: 15px var(--f-body); color: var(--ink); background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 8px; padding: 9px 12px; }
+#q:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+select { font: 14px var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; }
+.count { font: 12px var(--f-mono); color: var(--muted); }
+
+.region-title { font: 600 12px var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  margin: 36px 0 4px; }
+section.topic { padding-top: 18px; scroll-margin-top: 80px; }
+.topic-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.topic h2 { font: 600 21px/1.25 var(--f-display); margin: 0; }
+.topic .n { font: 500 13px var(--f-mono); color: var(--accent); }
+.topic .blurb { color: var(--muted); margin: 2px 0 10px; max-width: 70ch; }
+ul.repos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 8px; }
+.repo { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; min-width: 0; display: grid; gap: 3px; }
+.repo a { color: var(--ink); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
+.repo a:hover { color: var(--accent); text-decoration: underline; }
+.repo a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.owner { color: var(--muted); font-weight: 400; }
+.desc { color: var(--muted); font-size: 13.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font: 12px var(--f-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.meta .new { color: var(--accent); }
+.more { margin-top: 8px; font: 13px var(--f-body); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+.more:hover { border-color: var(--accent); }
+.empty { color: var(--muted); padding: 30px 0; }
+.status { color: var(--muted); font: 13px var(--f-mono); padding: 20px 0; }
+@media (prefers-reduced-motion: no-preference) { .tw { animation: tw 4s ease-in-out infinite; } @keyframes tw { 50% { opacity: .45 } } }
+@media (max-width: 480px) { ul.repos { grid-template-columns: 1fr; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow" id="eyebrow">GitHub stars</div>
+    <h1>Star Atlas</h1>
+    <p class="lede">Your starred repos, grouped by topic. Each constellation below is one topic, and each dot is one repo. Bigger dots have more stars. Click a constellation to jump to its list.</p>
+  </header>
+
+  <div class="sky" id="sky"><p class="status" style="padding:20px">Loading your stars…</p></div>
+
+  <div class="tools">
+    <input id="q" type="search" placeholder="Filter by name, description or language" aria-label="Filter repos">
+    <select id="sort" aria-label="Sort repos">
+      <option value="stars">Most stars</option>
+      <option value="starred">Recently starred</option>
+      <option value="pushed">Recently updated</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <main id="list"></main>
+</div>
+
+<script>
+let REGIONS = [];
+const SHOW = 12;
+let data = [], expanded = new Set();
+
+function seeded(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+function hash(str) { let h = 7; for (const c of str) h = (h * 31 + c.charCodeAt(0)) % 2147483647; return h || 1; }
+function fmt(n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + "k" : String(n); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+
+function drawSky() {
+  const order = REGIONS.flatMap(r => r.ids).map(id => data.find(g => g.id === id));
+  const W = 1100, cols = 6, cellW = W / cols, cellH = 190, rows = Math.ceil(order.length / cols), H = rows * cellH;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Star chart of your starred repos by topic">`;
+  const bg = seeded(42);
+  for (let i = 0; i < 160; i++) svg += `<circle cx="${(bg() * W).toFixed(1)}" cy="${(bg() * H).toFixed(1)}" r="${(bg() * .9 + .2).toFixed(2)}" fill="var(--star)" opacity=".25"/>`;
+  order.forEach((g, k) => {
+    const cx = (k % cols) * cellW + cellW / 2, cy = Math.floor(k / cols) * cellH + 82;
+    const rnd = seeded(hash(g.id)), top = g.repos.slice(0, 9);
+    const spread = 34 + Math.min(g.repos.length, 70) * .35;
+    const pts = top.map(r => ({ x: cx + (rnd() - .5) * 2 * spread * 1.15, y: cy + (rnd() - .5) * 2 * spread * .7,
+      r: Math.max(1.6, Math.min(6.5, Math.log10(r.s + 10) * 1.35)), n: r.n }));
+    pts.sort((a, b) => a.x - b.x);
+    let lines = "";
+    for (let i = 1; i < pts.length; i++) lines += `<line x1="${pts[i-1].x.toFixed(1)}" y1="${pts[i-1].y.toFixed(1)}" x2="${pts[i].x.toFixed(1)}" y2="${pts[i].y.toFixed(1)}" stroke="var(--sky-line)" stroke-width="1"/>`;
+    const dots = pts.map((p, i) => `<circle class="${i % 3 === 0 ? "tw" : ""}" style="animation-delay:${(i * .7).toFixed(1)}s" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(2)}" fill="var(--star)"><title>${esc(p.n)}</title></circle>`).join("");
+    const label = g.name.length > 24 ? g.name.replace(/ & .*/, "") : g.name;
+    svg += `<g class="cl" tabindex="0" role="link" data-id="${g.id}" aria-label="${esc(g.name)}, ${g.repos.length} repos">
+      <rect class="halo" x="${cx - cellW / 2 + 6}" y="${cy - 76}" width="${cellW - 12}" height="${cellH - 12}" rx="10" fill="transparent" stroke="transparent"/>
+      ${lines}${dots}
+      <text class="lbl" x="${cx}" y="${cy + 74}" text-anchor="middle" font-size="13" font-weight="600">${esc(label)}</text>
+      <text x="${cx}" y="${cy + 92}" text-anchor="middle" font-size="11" fill="var(--muted)" style="fill:var(--muted);font-family:var(--f-mono)">${g.repos.length} repos</text>
+    </g>`;
+  });
+  svg += "</svg>";
+  const thisYear = String(new Date().getFullYear());
+  const yr = data.reduce((a, g) => a + g.repos.filter(r => r.a >= thisYear).length, 0);
+  document.getElementById("sky").innerHTML = svg +
+    `<div class="legend"><span>● dot size = repo's GitHub stars</span><span>lines link each topic's 9 biggest repos</span><span>${yr} starred in ${thisYear}</span></div>`;
+  document.querySelectorAll(".cl").forEach(el => {
+    const go = () => document.getElementById("t-" + el.dataset.id).scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+}
+
+function repoCard(r) {
+  const [owner, name] = r.n.split("/");
+  const isNew = Date.now() - Date.parse(r.a) < 60 * 864e5;
+  return `<li class="repo">
+    <a href="https://github.com/${esc(r.n)}" target="_blank" rel="noopener"><span class="owner">${esc(owner)}/</span>${esc(name)}</a>
+    ${r.d ? `<div class="desc">${esc(r.d)}</div>` : ""}
+    <div class="meta"><span>★ ${fmt(r.s)}</span>${r.l ? `<span>${esc(r.l)}</span>` : ""}<span>updated ${r.p.slice(0, 7)}</span><span class="${isNew ? "new" : ""}">starred ${r.a.slice(0, 7)}</span></div>
+  </li>`;
+}
+
+function renderList() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const sort = document.getElementById("sort").value;
+  const key = { stars: r => -r.s, starred: r => -Date.parse(r.a), pushed: r => -Date.parse(r.p) }[sort];
+  let html = "", shown = 0;
+  for (const region of REGIONS) {
+    let part = "";
+    for (const id of region.ids) {
+      const g = data.find(x => x.id === id);
+      let repos = g.repos.filter(r => !q || (r.n + " " + r.d + " " + (r.l || "")).toLowerCase().includes(q));
+      if (!repos.length) continue;
+      repos = repos.slice().sort((a, b) => key(a) - key(b));
+      shown += repos.length;
+      const open = q || expanded.has(id), visible = open ? repos : repos.slice(0, SHOW);
+      part += `<section class="topic" id="t-${id}">
+        <div class="topic-head"><h2>${esc(g.name)}</h2><span class="n">${repos.length}${q ? " of " + g.repos.length : ""}</span></div>
+        <p class="blurb">${esc(g.blurb)}</p>
+        <ul class="repos">${visible.map(repoCard).join("")}</ul>
+        ${!open && repos.length > SHOW ? `<button class="more" data-id="${id}">Show all ${repos.length}</button>` : ""}
+      </section>`;
+    }
+    if (part) html += `<div class="region-title">${region.name}</div>` + part;
+  }
+  document.getElementById("list").innerHTML = html || `<p class="empty">No repos match “${esc(q)}”.</p>`;
+  document.getElementById("count").textContent = `${shown} repos`;
+}
+
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest(".more"); if (!b) return;
+  expanded.add(b.dataset.id); renderList();
+});
+document.getElementById("q").addEventListener("input", renderList);
+document.getElementById("sort").addEventListener("change", renderList);
+
+fetch("data.json").then(r => r.json()).then(d => {
+  REGIONS = d.regions; data = d.groups;
+  const total = data.reduce((a, g) => a + g.repos.length, 0);
+  document.getElementById("eyebrow").textContent = [d.owner, "GitHub stars", d.date].filter(Boolean).join(" · ");
+  document.querySelector(".lede").firstChild.textContent = `Your ${total} starred repos, grouped into ${data.length} topics. Each constellation below is one topic, and each dot is one repo. Bigger dots have more stars. Click a constellation to jump to its list.`;
+  drawSky(); renderList();
+})
+  .catch(() => { document.getElementById("sky").innerHTML = `<p class="status" style="padding:20px">Couldn't load the star data. Reload the page to try again.</p>`; });
+</script>

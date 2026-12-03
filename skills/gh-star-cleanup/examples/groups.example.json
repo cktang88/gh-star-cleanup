@@ -1,0 +1,200 @@
+{
+ "owner": "your-github-login",
+ "regions": [
+  {
+   "name": "AI agents",
+   "groups": [
+    {
+     "id": "cc",
+     "name": "Claude Code skills & context tricks",
+     "blurb": "Skills, CLAUDE.md packs, plugins and token savers for Claude Code and friends.",
+     "repos": [
+      "obra/superpowers",
+      "DietrichGebert/ponytail",
+      "anthropics/skills"
+     ]
+    },
+    {
+     "id": "ag",
+     "name": "Coding agents & harnesses",
+     "blurb": "Current terminal coding agents, agent harnesses, computer-use agents and model SDKs.",
+     "repos": [
+      "NousResearch/hermes-agent",
+      "anomalyco/opencode",
+      "openai/codex"
+     ]
+    },
+    {
+     "id": "or",
+     "name": "Running fleets of agents",
+     "blurb": "Desktop apps, boards and command centers for running many coding agents at once.",
+     "repos": [
+      "stablyai/orca",
+      "paperclipai/paperclip",
+      "multica-ai/multica"
+     ]
+    },
+    {
+     "id": "sb",
+     "name": "Sandboxes & agent runtimes",
+     "blurb": "MicroVMs, process sandboxes, emulators and safe places for agents to run code.",
+     "repos": [
+      "keploy/keploy",
+      "vercel-labs/portless",
+      "cloudflare/computer"
+     ]
+    },
+    {
+     "id": "ev",
+     "name": "Evals, RL & self-improving agents",
+     "blurb": "Benchmarks, RL environments, autoresearch loops and evolutionary prompt/code search.",
+     "repos": [
+      "karpathy/autoresearch",
+      "microsoft/agent-lightning",
+      "lsdefine/GenericAgent"
+     ]
+    },
+    {
+     "id": "mem",
+     "name": "Agent memory & code search",
+     "blurb": "Markdown wikis, fast grep and code-navigation tools that agents search directly, plus repo packers.",
+     "repos": [
+      "Graphify-Labs/graphify",
+      "upstash/context7",
+      "VectifyAI/PageIndex"
+     ]
+    },
+    {
+     "id": "doc",
+     "name": "Documents, scraping & browser agents",
+     "blurb": "Turn PDFs, Office files and web pages into text, and let agents drive a browser.",
+     "repos": [
+      "PaddlePaddle/PaddleOCR",
+      "unclecode/crawl4ai",
+      "opendatalab/MinerU"
+     ]
+    },
+    {
+     "id": "mcp",
+     "name": "MCP servers & tool hookups",
+     "blurb": "Model Context Protocol servers, frameworks and ways to plug agents into APIs.",
+     "repos": [
+      "punkpeye/awesome-mcp-servers",
+      "modelcontextprotocol/servers",
+      "microsoft/playwright-mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Models & science",
+   "groups": [
+    {
+     "id": "inf",
+     "name": "Models & local inference",
+     "blurb": "Run and train models locally: MLX, vLLM, tokenizers, speech, vision and embeddings.",
+     "repos": [
+      "huggingface/transformers",
+      "unslothai/unsloth",
+      "roboflow/supervision"
+     ]
+    },
+    {
+     "id": "rob",
+     "name": "Robots, world models & 3D generation",
+     "blurb": "Simulators, embodied AI, world models and image-to-3D.",
+     "repos": [
+      "Genesis-Embodied-AI/genesis-world",
+      "pollen-robotics/microduck",
+      "microsoft/TRELLIS.2"
+     ]
+    },
+    {
+     "id": "math",
+     "name": "Lean & formal proofs",
+     "blurb": "Machine-checked math: Riemann Hypothesis formalizations and verified code.",
+     "repos": [
+      "leanprover-community/riemann-hypothesis",
+      "lsernau/grh-lean",
+      "mattzcarey/everystate"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Games & 3D",
+   "groups": [
+    {
+     "id": "gm",
+     "name": "Games, 3D & game engines",
+     "blurb": "Browser 3D, Godot/Unity/Blender MCPs, game libraries and open-source games.",
+     "repos": [
+      "ahujasid/mcp-for-blender",
+      "pmndrs/react-three-fiber",
+      "pascalorg/editor"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Building software",
+   "groups": [
+    {
+     "id": "ui",
+     "name": "Front-end UI, editors & charts",
+     "blurb": "React components, rich-text editors, animation, icons and charting.",
+     "repos": [
+      "excalidraw/excalidraw",
+      "remotion-dev/remotion",
+      "juliangarnier/anime"
+     ]
+    },
+    {
+     "id": "fw",
+     "name": "Dev tooling & web frameworks",
+     "blurb": "Package managers, linters, build tools, test runners and full-stack frameworks.",
+     "repos": [
+      "astral-sh/uv",
+      "meta/docusaurus",
+      "astral-sh/ruff"
+     ]
+    },
+    {
+     "id": "db",
+     "name": "Databases & backend",
+     "blurb": "Postgres extensions, analytics DBs, CRDTs, observability and internal-tool builders.",
+     "repos": [
+      "meilisearch/meilisearch",
+      "duckdb/duckdb",
+      "novuhq/novu"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Everyday",
+   "groups": [
+    {
+     "id": "app",
+     "name": "Apps for everyday use",
+     "blurb": "Notes apps, Mac utilities, browsers, finance trackers and self-hosted tools.",
+     "repos": [
+      "home-assistant/core",
+      "syncthing/syncthing",
+      "ghostty-org/ghostty"
+     ]
+    },
+    {
+     "id": "ref",
+     "name": "Lists, guides & reading",
+     "blurb": "Awesome-lists, management handbooks, system design and free-tier directories.",
+     "repos": [
+      "codecrafters-io/build-your-own-x",
+      "public-apis/public-apis",
+      "donnemartin/system-design-primer"
+     ]
+    }
+   ]
+  }
+ ]
+}
